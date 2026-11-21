@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When a task stalls without an error: two fixes for Paperclip – Heimstatt</title>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=202611210904">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202611210906">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
@@ -59,6 +59,7 @@
   <p>Each pass saw something the previous ones had missed. That is the real value of several independent reviews.</p>
   <h2 id="s-5">Where it stands</h2>
   <p><em>Editor's note, 15 November 2026: Neither pull request was merged. <a href="https://github.com/paperclipai/paperclip/pull/15965">#15965</a> was closed on 23 October without a merge; Paperclip fixed the underlying problem itself with <a href="https://github.com/paperclipai/paperclip/pull/18838">#18838</a> on 3 November. We closed <a href="https://github.com/paperclipai/paperclip/pull/15971">#15971</a> ourselves on 13 November, because its core case is now handled on master by <a href="https://github.com/paperclipai/paperclip/pull/21030">#21030</a> and <a href="https://github.com/paperclipai/paperclip/pull/21256">#21256</a>. The fixes are on master but not yet in a release (latest: v2026.1106.0); once a release includes them, you should no longer need to release the hold by hand.</em></p>
+  <p><em>Update, 21 November 2026: Paperclip's own fix <a href="https://github.com/paperclipai/paperclip/pull/18838">#18838</a> is now part of release v2026.1117.0 (18 November); from that version on, a run cancelled before it starts should no longer leave the task locked. <a href="https://github.com/paperclipai/paperclip/pull/21030">#21030</a> and <a href="https://github.com/paperclipai/paperclip/pull/21256">#21256</a> are still on master only.</em></p>
   <p>As of 17 October, both pull requests are open. Paperclip's automated review rates both 5 out of 5. The full test workflow, type check included, passed on our fork on the current code, 48 of 48 jobs. Paperclip's own workflow is waiting for a maintainer to approve the run, and no maintainer has responded yet. With several thousand open issues and pull requests, that is not unusual. Because the main branch has moved on, #15971 now needs to be rebased.</p>
   <p>We will write again when there is an answer, whether it is a merge, a request for changes or a no.</p>
   <h2 id="s-6">What other teams can take away</h2>
