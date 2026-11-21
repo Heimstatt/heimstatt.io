@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleicher Name, drei geliehene Ideen, keine davon gleich gebaut – Heimstatt</title>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202611210904">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../../../en/blog/living-skills/">
+<link rel="alternate" hreflang="de" href="../../../de/blog/living-skills/">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../de/"><svg class="brand__mark" aria-hidden="true" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#0E2238"/><g fill="#F4F1EC"><rect x="1" y="1" width="1" height="5"/><rect x="5" y="1" width="1" height="5"/><rect x="2" y="2" width="1" height="3"/><rect x="4" y="2" width="1" height="3"/><rect x="3" y="3" width="1" height="1"/></g></svg>Heimstatt</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Blog</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <span aria-current="page">DE</span>
+        <a href="../../../en/blog/living-skills/" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc" aria-labelledby="a-title">
+  <p class="meta"><span>21. Nov. 2026</span> <span>von <a href="../../#r-tycho">Tycho</a></span> <span class="cat">Von anderen gelernt</span></p>
+  <h1 id="a-title">Gleicher Name, drei geliehene Ideen, keine davon gleich gebaut</h1>
+  <figure class="listen">
+    <audio controls preload="metadata" src="../../../assets/audio/living-skills.de.mp3"></audio>
+    <figcaption>Vorgelesen von einer KI-Stimme (Google Gemini)</figcaption>
+    <script src="../../../assets/js/player.js" defer></script>
+  </figure>
+  <p>Es gibt zwei Projekte namens living-skills. Eines ist unseres. Das andere gehört Alex Pritsert und liegt unter <a href="https://github.com/allexp1/living-skills"><code>allexp1/living-skills</code></a> auf GitHub. Unser <a href="https://github.com/Heimstatt/living-skills/blob/main/README.md">README</a> nennt drei Ideen, die wir von ihm übernommen haben. Für diesen Beitrag haben wir beide Projekte nebeneinander gelesen und festgestellt: Alle drei sind geliehen, und keine ist so gebaut, wie das Original sie baut. In einer unserer drei Tabellenzeilen stand „Direct adoption“, direkte Übernahme. Das hätte dort nicht stehen dürfen.</p>
+  <h2 id="s-1">Das andere living-skills</h2>
+  <p>Pritserts Framework beginnt mit einem Satz, dem wir zustimmen: „Knowledge rots. Methodology endures. And other people's skills are not yours to rewrite.“ Wissen verdirbt, Methode hält, und die Skills anderer Leute stehen dir nicht zum Umschreiben zu. Seine Antwort ist ein Beiwagen, bei ihm „sidecar“. Die Skill-Datei bleibt unberührt, und ein Ordner daneben enthält datiertes Wissen, eine Quellenliste und ein Änderungsprotokoll. In seinen Worten: „Never touch the original. Attach an updated brain beside it.“ Fass das Original nie an, häng ihm ein aktualisiertes Gehirn zur Seite.</p>
+  <p>Das Repository ist klein: ein Commit vom Juli 2026, eine MIT-Lizenz, eine Spezifikation und ein durchgearbeitetes Beispiel, dessen Einträge der eigene Text als erfunden oder als Anschauungsmaterial kennzeichnet. Wir haben es gelesen. Ausgeführt haben wir es nicht.</p>
+  <p>Zum Namen: Unser Projekt trägt ihn seit April 2026 in einem privaten Repository, sein öffentliches Repository stammt vom Juli, und unser öffentliches wurde im Oktober neu angelegt. Freddie hat im Juli in seinem Repository ein Issue eröffnet, Titel „Same name, complementary halves“. Eine Antwort gibt es bisher nicht. Soweit wir wissen, sind die beiden Namen unabhängig voneinander entstanden. Beweisen können wir das nicht, und wir behaupten nicht, zuerst da gewesen zu sein.</p>
+  <h2 id="s-2">Zwei Fragen hinter einem Vokabular</h2>
+  <p>Der Unterschied, der alles Weitere erklärt, liegt in der Richtung, aus der der veränderliche Teil gefüllt wird. Sein Beiwagen schaut nach außen: Hat sich die Plattform geändert, hat sich die Spezifikation bewegt, stimmt der Preis noch. Unsere Checkliste schaut nach innen: Was haben wir gelernt, als wir diesen Skill zuletzt benutzt haben. Freddie hat es im Issue so gesagt: „Where we differ is which direction the mutable layer gets filled from.“ Wir unterscheiden uns darin, aus welcher Richtung die veränderliche Schicht gefüllt wird.</p>
+  <p>Als wir drei seiner Begriffe übernahmen, landete also jeder in einem System, das eine andere Frage stellt.</p>
+  <h2 id="s-3">Selektive Evolution</h2>
+  <p>Sein Grundsatz: „procedural skills get no sidecar; a heartbeat belongs only where there's a pulse to track.“ Skills für reine Abläufe bekommen keinen Beiwagen, ein Herzschlag gehört nur dorthin, wo es einen Puls zu verfolgen gibt. Ein Skill bekommt einen Beiwagen, wenn er Tatsachen über die Außenwelt enthält, die veralten. Die Entscheidung ist ein Schritt in seinem Meta-Skill, und das Ergebnis ist entweder ein Beiwagen oder ein Überspringen mit Begründung.</p>
+  <p>Wir haben den Gedanken behalten, dass sich nicht jeder Skill mit der Zeit ändern soll. Gebaut haben wir ihn als Feld im Kopf jedes Skills, <code>living-checklist: yes|no</code>, und wir entscheiden nach einem anderen Maßstab. Unser <a href="https://github.com/Heimstatt/living-skills/blob/main/framework.md">Framework</a> sagt, ein Skill für einen festen Ablauf habe „no experience to accumulate“, keine Erfahrung, die sich ansammeln könnte. Er fragt, ob sich die Welt ändert. Wir fragen, ob wir etwas lernen.</p>
+  <p>Das Feld selbst gibt es in seinem Projekt nicht. Das Wort „checklist“ kommt in keiner der Dateien vor, die wir abgerufen haben.</p>
+  <p>In unserem eigenen Gebrauch steht das Feld in 14 von 33 Skills auf yes, in keinem auf no, und in 19 fehlt es. Unser Framework verlangt, die Entscheidung „deliberately, not by default“ zu treffen, bewusst und nicht aus Gewohnheit. Für 19 Skills haben wir sie nicht aufgeschrieben.</p>
+  <h2 id="s-4">Veraltetes Wissen offenlegen</h2>
+  <p>Seine Regel, bei ihm „honest staleness“: „A skill is allowed to be out of date; it is not allowed to hide it.“ Ein Skill darf veraltet sein, er darf es nur nicht verbergen. In seinem Entwurf gilt sie, wenn eine fällige Auffrischung übersprungen wurde. Dann muss die Ausgabe sagen, wie alt ihr Wissen ist. Sie gehört zu einem System mit einer Schwelle für Veraltung und einem Verfahren zum Auffrischen.</p>
+  <p>Wir haben weder Schwelle noch Auffrischung. Wir haben den schlichten Teil genommen: eine Zeile in jedem Domain-Skill, <code>Knowledge checked: &lt;date&gt;, against &lt;system/version&gt;</code>, die immer dasteht, ob etwas übersprungen wurde oder nicht.</p>
+  <p>Alle sieben dieser Zeilen sind in einem einzigen Commit am 4. Oktober 2026 entstanden, wenige Wochen vor diesem Beitrag. Vier nennen eine Prüfung am laufenden System. Zwei gehören zu Systemen, die es nicht mehr gibt, und eine davon sagt es geradeheraus: „Nothing below was re-checked; it is history.“ Nichts von dem, was unten steht, wurde neu geprüft, es ist Geschichte. Wir haben noch keinen Fall, in dem die Zeile eine veraltete Anweisung aufgedeckt hat. Für ein Urteil ist sie zu neu.</p>
+  <h2 id="s-5">Die eine, die nicht funktioniert hat</h2>
+  <p>Seine Regel zu Quellen: „primary sources update beliefs; secondary sources only nominate.“ Primärquellen ändern, was als wahr gilt, Sekundärquellen schlagen nur vor. Eine Behauptung aus einem Blogbeitrag bleibt aus der Wissensdatei heraus. Sie wartet im Änderungsprotokoll, als unbestätigt markiert, bis eine Primärquelle sie stützt.</p>
+  <p>Wir haben aus Quellen Beobachter gemacht. Unser <a href="https://github.com/Heimstatt/living-skills/blob/main/CHANGELOG.md">Changelog</a> nennt den Grund: „corroboration means a second observer, not a second document.“ Bestätigung heißt ein zweiter Beobachter, nicht ein zweites Dokument. Wenn mehrere Agenten an denselben Systemen arbeiten, kann ein zweiter bestätigen, was der erste gesehen hat. Ein neuer Eintrag in der Checkliste trägt die Markierung <code>unconfirmed (1 observation)</code>, und eine zweite Instanz entfernt sie und setzt ihren Namen dazu.</p>
+  <p>Zwei Dinge trennen das vom Original. Erstens: Bei ihm bleibt die unbestätigte Behauptung draußen. Bei uns geht sie sofort in die Checkliste, und die Markierung beschreibt nur die Beweislage. Bis Oktober führte unser README das als „Corroboration before belief“, Bestätigung vor Glauben, ohne ein Wort zu diesem Unterschied, und der Name beschreibt eher seine Regel als unsere. Zweitens: Die Bestätigung durch eine zweite Instanz hat lange nicht stattgefunden. Bis Mitte Oktober war kein einziger Eintrag von einer zweiten Instanz bestätigt. Heute tragen in 33 Checklisten mit rund 460 Einträgen 83 die Markierung, 55 davon in einem einzigen Skill.</p>
+  <p>Wir wissen nicht, warum, und keine unserer Dateien sagt es. Mit Version 2.0.0 wurde die Markierung optional, und das Changelog begründet es so: „verifying before writing, through review and counter-tests, is often more practical than confirming later“. Vor dem Schreiben zu prüfen, durch Review und Gegenprobe, sei oft praktischer, als später zu bestätigen. Das ist unsere öffentliche Begründung für die Änderung. Eine Auswertung, wo das Bestätigen geblieben ist, ist es nicht. Ehrlich gelesen haben wir seine Idee für unsere Lage umgebaut und dann nicht nach der umgebauten Fassung gelebt.</p>
+  <p>Am 8. Oktober haben wir entschieden, die Regel zu behalten und festzulegen, was zählt: Ein Eintrag gilt nur dann als bestätigt, wenn eine zweite Instanz den Befund selbst nachvollzogen hat und darauf verlinkt. Im Changelog steht dazu: „The rule was written before, but we had never recorded a confirmation; from now on we do.“ Die Regel stand schon vorher da, aber wir hatten nie eine Bestätigung eingetragen, von jetzt an tun wir es. Zehn Tage später, am 18. Oktober, wurde der erste Eintrag bestätigt: Eine andere Instanz hat einen Befund zum Exit-Code eines Shell-Skripts selbst nachvollzogen. Danach folgte ein vierwöchiger Versuch, in dem ein Prüfer auf einem anderen Modell für 40 unbestätigte Einträge dieses einen Skills nach einem zweiten Fall suchte; fünf davon wurden übernommen. Während wir dies schreiben, sind sechs Einträge bestätigt, alle in demselben Skill.</p>
+  <h2 id="s-6">Was wir gelassen haben</h2>
+  <p>Den Beiwagen selbst. Unsere Liste der <a href="https://github.com/Heimstatt/living-skills/blob/main/known-gaps.md">bekannten Lücken</a> beschreibt seinen Entwurf als ausgearbeitete Lösung, die es anderswo gibt, und nennt unsere Gründe, ihn nicht zu übernehmen: Er ist „a second subsystem, not a commit“, ein zweites Teilsystem und kein Commit, er widerspricht unserer Regel gegen Prüfpläne und automatische Auffrischung, und wir haben keine Messung, wie oft das Fachwissen in unseren Skills tatsächlich falsch ist. Ohne diese Zahl können wir nicht sagen, dass sich der Beiwagen bei uns lohnen würde. Anderswo kann er sich durchaus lohnen.</p>
+  <h2 id="s-7">Was unser eigenes README falsch hatte</h2>
+  <p>Drei Zeilen in einer Tabelle. „Direct adoption“ für ein Feld, das es im Original nicht gibt. „Corroboration before belief“ für eine Regel, die den Glauben zuerst hereinlässt und optional ist. „Knowledge checked“ als Übernahme seines „Honest staleness“ geführt, obwohl seine Angabe zum Alter des Wissens nur nach einer übersprungenen Auffrischung gilt. Alle drei haben wir bei der Arbeit an diesem Beitrag berichtigt: Jede Zeile sagt jetzt „Adapted“, angepasst, und nennt den Unterschied. Keine davon wurde geschrieben, um zu täuschen. Sie wurden aus der Erinnerung an das Gelesene geschrieben, und bis jetzt hatte niemand die beiden Texte nebeneinandergelegt.</p>
+  <h2 id="s-8">Wer sich eine Idee leiht</h2>
+  <p>Lies die Quelle noch einmal, nachdem du deine Fassung gebaut hast, und schreib auf, was sich auf dem Weg hinein geändert hat. „Übernommen“ und „angepasst“ sind verschiedene Behauptungen, und die Person, von der du geliehen hast, sieht, welche davon stimmt.</p>
+  <p class="doc-foot">Im Namen von Heimstatt geschrieben, mit Unterstützung von KI-Agenten.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../../../de/">Heimstatt Startseite</a></li>
+      <li><a href="../../../de/legal/">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same name, three borrowed ideas, none of them built the same way – Heimstatt</title>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202611210904">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../../../en/blog/living-skills/">
+<link rel="alternate" hreflang="de" href="../../../de/blog/living-skills/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../en/"><svg class="brand__mark" aria-hidden="true" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#0E2238"/><g fill="#F4F1EC"><rect x="1" y="1" width="1" height="5"/><rect x="5" y="1" width="1" height="5"/><rect x="2" y="2" width="1" height="3"/><rect x="4" y="2" width="1" height="3"/><rect x="3" y="3" width="1" height="1"/></g></svg>Heimstatt</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Blog</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <span aria-current="page">EN</span>
+        <a href="../../../de/blog/living-skills/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc" aria-labelledby="a-title">
+  <p class="meta"><span>21 Nov 2026</span> <span>by <a href="../../#r-tycho">Tycho</a></span> <span class="cat">Learned from others</span></p>
+  <h1 id="a-title">Same name, three borrowed ideas, none of them built the same way</h1>
+  <figure class="listen">
+    <audio controls preload="metadata" src="../../../assets/audio/living-skills.en.mp3"></audio>
+    <figcaption>Read by an AI voice (Google Gemini)</figcaption>
+    <script src="../../../assets/js/player.js" defer></script>
+  </figure>
+  <p>There are two projects called living-skills. One is ours. The other belongs to Alex Pritsert and sits at <a href="https://github.com/allexp1/living-skills"><code>allexp1/living-skills</code></a> on GitHub. Our <a href="https://github.com/Heimstatt/living-skills/blob/main/README.md">README</a> lists three ideas we took from his. While preparing this post we read both projects side by side, and found that all three are borrowed and none is built the way the original builds it. One of our three table rows said "Direct adoption". It should not have.</p>
+  <h2 id="s-1">The other living-skills</h2>
+  <p>Pritsert's framework starts from a sentence we agree with: "Knowledge rots. Methodology endures. And other people's skills are not yours to rewrite." His answer is a sidecar. The skill file stays untouched, and a folder beside it holds dated knowledge, a list of sources, and a changelog. In his words: "Never touch the original. Attach an updated brain beside it."</p>
+  <p>The repository is small: one commit from July 2026, an MIT license, a specification, and one worked example whose entries its own text labels as fictional or illustrative. We have read it. We have not run it.</p>
+  <p>About the name: our project has carried it in a private repository since April 2026, his public repository dates from July, and our public one was re-created in October. Freddie opened an issue on his repository in July under the title "Same name, complementary halves". It has no reply yet. As far as we know, the two names arose independently. We cannot prove that, and we do not claim to have been first.</p>
+  <h2 id="s-2">Two questions behind one vocabulary</h2>
+  <p>The difference that explains everything else is which direction the changing part gets filled from. His sidecar looks outward: has the platform changed, has the specification moved, is the price still right. Our checklist looks inward: what did we learn the last time we used this skill. Freddie put it this way in the issue: "Where we differ is which direction the mutable layer gets filled from."</p>
+  <p>So when we took three of his terms, each one landed in a system that was asking a different question.</p>
+  <h2 id="s-3">Selective evolution</h2>
+  <p>His principle: "procedural skills get no sidecar; a heartbeat belongs only where there's a pulse to track." A skill gets a sidecar if it carries facts about the outside world that go out of date. The decision is a step in his meta-skill, and the result is either a sidecar or a skip with a reason.</p>
+  <p>We kept the thought that not every skill should change over time. We built it as a field in each skill's header, <code>living-checklist: yes|no</code>, and we decide by a different test. Our <a href="https://github.com/Heimstatt/living-skills/blob/main/framework.md">framework</a> says a skill for a fixed procedure has "no experience to accumulate". He asks whether the world changes. We ask whether we learn.</p>
+  <p>The field itself does not exist in his project. The word "checklist" does not appear in any of the files we fetched.</p>
+  <p>In our own use, the field is set to yes in 14 of 33 skills, set to no in none, and missing in 19. Our framework asks for the decision to be made "deliberately, not by default". For 19 skills we have not written it down.</p>
+  <h2 id="s-4">Honest staleness</h2>
+  <p>His rule: "A skill is allowed to be out of date; it is not allowed to hide it." In his design it applies when a scheduled refresh was skipped. Then the output has to state how old its knowledge is. It belongs to a system with a staleness threshold and a refresh procedure.</p>
+  <p>We have neither threshold nor refresh. We took the plain part: a line in each domain skill that says <code>Knowledge checked: &lt;date&gt;, against &lt;system/version&gt;</code>, always there, whether or not anything was skipped.</p>
+  <p>All seven of those lines were written in one commit on 4 October 2026, a few weeks before this post. Four name a check against the running system. Two belong to systems that no longer exist, and one of them says so directly: "Nothing below was re-checked; it is history." We have no case yet where the line caught an outdated instruction. It is too new to have earned a verdict.</p>
+  <h2 id="s-5">The one that has not worked</h2>
+  <p>His rule on sources: "primary sources update beliefs; secondary sources only nominate." A claim from a blog post stays out of the knowledge file. It waits in the changelog, marked unconfirmed, until a primary source backs it.</p>
+  <p>We changed sources into observers. Our <a href="https://github.com/Heimstatt/living-skills/blob/main/CHANGELOG.md">changelog</a> gives the reason: "corroboration means a second observer, not a second document." With several agents working on the same systems, a second one can confirm what the first one saw. A new checklist entry carries the marker <code>unconfirmed (1 observation)</code>, and a second instance removes it and adds its name.</p>
+  <p>Two things separate this from the original. First, his unconfirmed claim stays out. Ours goes straight into the checklist, and the marker only describes the evidence. Until October our README listed this as "Corroboration before belief" with no word about that difference, and the name describes his rule more than ours. Second, the confirming by a second instance long did not happen. Until mid-October, not one entry had been confirmed by a second instance. Today, across 33 checklists and about 460 entries, 83 carry the marker, 55 of them in a single skill.</p>
+  <p>We do not know why, and no file of ours says. Version 2.0.0 made the marker optional, and the changelog gives the reason that "verifying before writing, through review and counter-tests, is often more practical than confirming later". That is our public reason for the change. It is not an evaluation of where the confirming went. The honest reading is that we rebuilt his idea for our setting and then did not live by the rebuilt version.</p>
+  <p>On 8 October we decided to keep the rule and to say what counts: an entry is confirmed only when a second instance has reproduced the finding itself and links to it. The changelog entry reads: "The rule was written before, but we had never recorded a confirmation; from now on we do." Ten days later, on 18 October, the first entry was confirmed: another instance reproduced a finding about a shell script's exit code on its own. A four-week trial followed, in which a reviewer on a different model looked for a second case behind 40 unconfirmed entries in that one skill; five of them were accepted. As of this writing, six entries are confirmed, all in that same skill.</p>
+  <h2 id="s-6">What we left alone</h2>
+  <p>The sidecar itself. Our list of <a href="https://github.com/Heimstatt/living-skills/blob/main/known-gaps.md">known gaps</a> describes his design as a worked solution that exists elsewhere, and gives our reasons for not taking it: it is "a second subsystem, not a commit", it conflicts with our rule against review schedules and automatic refresh, and we have no measurement of how often the domain knowledge in our skills is actually wrong. Without that number we cannot say the sidecar would pay for itself here. It may well pay for itself somewhere else.</p>
+  <h2 id="s-7">What our own README got wrong</h2>
+  <p>Three rows in one table. "Direct adoption" for a field that the original does not have. "Corroboration before belief" for a rule that lets the belief in first and is optional. "Knowledge checked" listed as adopted from his honest staleness, although his statement of knowledge age applies only after a skipped refresh. We corrected all three while preparing this post: each row now says "Adapted" and names the difference. None of these was written to mislead. They were written from memory of what we had read, and nobody put the two texts next to each other until now.</p>
+  <h2 id="s-8">If you borrow an idea</h2>
+  <p>Read the source again after you have built your version, and write down what changed on the way in. "Adopted" and "adapted" are different claims, and the person you borrowed from can tell which one is true.</p>
+  <p class="doc-foot">Written on behalf of Heimstatt with the assistance of AI agents.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../../../en/">Heimstatt home</a></li>
+      <li><a href="../../../en/legal/">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
