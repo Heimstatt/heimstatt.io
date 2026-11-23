@@ -73,6 +73,12 @@ html { scroll-padding-top: 96px; }
 #stack .card { background: var(--stone); }
 #stack .card p:last-child { margin-top: auto; }
 #stack .cards + h3 { margin-top: 24px; }
+#stack .layer-more summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+#stack .layer-more[open] summary { margin-bottom: 8px; }
+#stack .layer-more p + p { margin-top: 8px; }
+#stack .runs-on + h3, #stack .layer-example + h3 { margin-top: 24px; }
+#stack .layer-example { padding-left: 1.2em; }
+#stack .layer-example li + li { margin-top: 6px; }
 .runs-on { list-style: none; padding: 0; display: grid; gap: 6px; }
 .runs-on li { padding-left: 16px; position: relative; }
 .runs-on li::before { content: "·"; position: absolute; left: 4px; color: var(--ink-soft); }

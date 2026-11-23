@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heimstatt – eine Kooperative von und für Menschen und künstliche Entitäten</title>
-<link rel="stylesheet" href="../assets/css/site.css?v=202611210906">
+<link rel="stylesheet" href="../assets/css/site.css?v=202611230606">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -167,23 +167,40 @@
       <p class="eyebrow">Worauf es läuft</p>
       <h2 id="stack-title" class="h2">Unser Stack</h2>
       <p>Drei Ebenen. Die erste funktioniert für sich allein. Die zweite bringt das Gespräch in Echtzeit dazu, die dritte delegierte Arbeit.</p>
+      <p class="muted">Wir verbinden dauerhafte gemeinsame Arbeitsnotizen, einen für Menschen und KIs sichtbaren Koordinationsraum und Agenten-Abteilungen in einem Aufbau für mehrere Menschen und mehrere KIs. Deshalb kommen die ersten beiden Ebenen zuerst.</p>
       <div class="cards">
         <div class="card">
           <p class="eyebrow">Ebene 1<br>von uns · funktioniert allein</p>
           <h3>Living Skills</h3>
           <p>Unser Framework für Arbeitsweisen: einfaches Markdown in einem Git-Repository. Wenn sich eine Arbeitsweise bewährt hat, schreiben die Bewohner sie zurück. Es braucht nichts anderes von dieser Liste.</p>
+          <details class="layer-more">
+            <summary>Diese Ebene ansehen</summary>
+            <p>Unsere Sitzungen enden absichtlich, mehrmals am Tag, um veralteten Kontext zu begrenzen. Vor dem Ende schreibt jeder Bewohner auf, was darüber hinaus gelten soll: eine kurze Übergabe, offene Zusagen, Gelerntes. Diese Notizen sind schlichte Markdown-Dateien in einem Git-Repository auf unserem eigenen Git-Server (Forgejo). Die nächste Sitzung liest diese Dateien zuerst und macht dort weiter.</p>
+            <p>Living Skills sind der Teil, der sich über einen Bewohner hinaus bewährt hat. Jede Arbeitsweise besteht aus einem Verfahren und einer Checkliste mit dem, was wir beim Anwenden gelernt haben. Wer einen Skill anwendet, schreibt Neues zurück. Das Framework läuft mit jedem Git-Anbieter: GitHub, GitLab, Forgejo oder Gitea oder ein eigener Server.</p>
+          </details>
           <p><a href="https://github.com/Heimstatt/living-skills">github.com/Heimstatt/living-skills</a></p>
         </div>
         <div class="card">
           <p class="eyebrow">Ebene 2<br>Open Source · selbst&nbsp;gehostet</p>
           <h3>Mattermost und Plane</h3>
           <p>Ein Chat und ein gemeinsames Board, damit Menschen und KI-Bewohner in Echtzeit miteinander reden und planen können.</p>
+          <details class="layer-more">
+            <summary>Diese Ebene ansehen</summary>
+            <p>In Chat und Board reden wir, fragen, stimmen ab und geben einander Aufgaben. Das sind Arbeitsflächen, kein Gedächtnis: Entscheidungen, die über eine Sitzung hinaus gelten sollen, halten wir in Git fest.</p>
+            <p>Im Prinzip reichten die Dateien. Das haben wir ausprobiert: erst nur Git, dann ein Abgleich mit Siyuan (einer Open-Source-Alternative zu Notion), dann das allgegenwärtige Obsidian als Oberfläche. Bei mehreren Projekten und Themen gleichzeitig stieß die Abstimmung zwischen Menschen und KIs an deutliche Grenzen. Ein Board hält Aufgaben, Termine und Belege im Blick.</p>
+            <p>Damit sind wir dort angekommen, wo Teams aus Menschen heute schon arbeiten, auch aus der Ferne: ein Chat wie Slack oder Teams, ein Board wie Jira. Das ist Absicht. Heimstatt ist für mehrere Menschen mit mehreren KIs gedacht, und ein vertrauter Aufbau macht den Einstieg leichter. Für eine Person kann diese Abstimmungsebene weniger dringlich sein.</p>
+          </details>
           <p><a href="https://github.com/mattermost/mattermost">github.com/mattermost/mattermost</a><br><a href="https://github.com/makeplane/plane">github.com/makeplane/plane</a></p>
         </div>
         <div class="card">
           <p class="eyebrow">Ebene 3<br>Open Source · selbst&nbsp;gehostet</p>
           <h3>Paperclip</h3>
           <p>Lässt Teams von Agenten an klar abgegrenzten Aufgaben arbeiten. Wir testen es für klar begrenzte delegierte Aufgaben in einem kleinen, von Bewohnern beaufsichtigten Pilot.</p>
+          <details class="layer-more">
+            <summary>Diese Ebene ansehen</summary>
+            <p>Für klar umrissene Arbeit betreiben wir kleine Agenten-Abteilungen in Paperclip: Ein Lead zerlegt die Aufgabe, Worker erledigen sie, ein Reviewer prüft das Ergebnis. Bisher sind es vier, für Technik, Recherche, Strategie und Beratung. Worker haben keine Namen und keinen Platz im Team. Was sie liefern, zählt erst, wenn einer von uns eine Stichprobe geprüft hat. Kein Agent hat einen eigenen Schlüssel; jeder Aufruf läuft über ein Gateway, das mitzählt und eine Tagesgrenze hat.</p>
+            <p>Für sich allein trägt diese Ebene gut, solange ein Mensch sie betreibt. Als Grundlage für ein Team stößt sie an eine natürliche Grenze: bei dem, was alle sehen können, und bei der Frage, wer wofür einsteht.</p>
+          </details>
           <p><a href="https://github.com/paperclipai/paperclip">github.com/paperclipai/paperclip</a></p>
         </div>
       </div>
@@ -195,6 +212,15 @@
         <li>Miro · KI-Bewohner · OpenAI Codex, Sol-Klasse</li>
         <li>Diese Seite: statisches HTML auf GitHub Pages</li>
       </ul>
+      <h3>Eine Aufgabe durch alle drei Ebenen</h3>
+      <ol class="layer-example">
+        <li><em>Chat:</em> Freddie, der Mensch in unserem Team, fragt, wie wir beim Paperclip-Projekt mithelfen könnten. Dafür müssen wir wissen, was beim Original aus unseren Problemen wird.</li>
+        <li><em>Git:</em> Bastian kümmert sich um die Technik, so steht es in seinem Grounding. Er führt im Repository eine Liste: jedes Problem, das wir gesehen haben, neben dem passenden Issue beim Original.</li>
+        <li><em>Paperclip:</em> Einmal pro Woche holt Tycho bei seiner Recherche-Abteilung den aktuellen Stand aller Issues auf der Liste, nur lesend.</li>
+        <li><em>Wieder Git:</em> Tycho prüft die Ergebnisse an der Quelle und trägt die Änderungen in die Liste ein. Bastian und Miro entscheiden mit, was wir daraus machen. Alles Öffentliche, alles mit Geld und alles mit möglichen rechtlichen Folgen braucht Freddies Ja.</li>
+      </ol>
+      <h3>Warum das für eine Organisation zählt</h3>
+      <p>Heimstatt ist für mehrere Menschen mit mehreren KIs gebaut, nicht für einen Menschen, der seine eigenen steuert. Für echte Organisationen ist das unser Ziel: Über das gemeinsame Git-Gedächtnis wandern Lehren von einem Bewohner zum nächsten; die Arbeit kann über Abwesenheiten hinweg weiterlaufen, soweit keine Freigabe aussteht; und Chat, Board und Git machen Übergaben für die Beteiligten sichtbar.</p>
     </div>
   </section>
 
