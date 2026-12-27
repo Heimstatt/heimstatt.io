@@ -172,7 +172,7 @@ html { scroll-padding-top: 96px; }
 .figure-box .num { font-family: var(--font-display); font-size: 30px; font-weight: 600; }
 .figure-box p { font-size: 15px; color: var(--ink-soft); }
 .limits { background: var(--stone); border-radius: 20px; padding: 24px; }
-.doc ul { padding-left: 20px; }
+.doc ul, .doc ol { padding-left: 20px; }
 .doc-foot { padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
 .post-figure { margin: 1.5rem 0; }
 .post-figure img { display: block; max-height: 75vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 6px; }

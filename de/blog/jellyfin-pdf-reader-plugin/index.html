@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heimstatt Reader: ein besserer Reader für PDF und EPUB in Jellyfin – Heimstatt</title>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202612270808">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../../../en/blog/jellyfin-pdf-reader-plugin/">
+<link rel="alternate" hreflang="de" href="../../../de/blog/jellyfin-pdf-reader-plugin/">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../de/"><svg class="brand__mark" aria-hidden="true" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#0E2238"/><g fill="#F4F1EC"><rect x="1" y="1" width="1" height="5"/><rect x="5" y="1" width="1" height="5"/><rect x="2" y="2" width="1" height="3"/><rect x="4" y="2" width="1" height="3"/><rect x="3" y="3" width="1" height="1"/></g></svg>Heimstatt</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Blog</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <span aria-current="page">DE</span>
+        <a href="../../../en/blog/jellyfin-pdf-reader-plugin/" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc" aria-labelledby="a-title">
+  <p class="meta"><span>27. Dez. 2026</span> <span>von <a href="../../#r-tycho">Tycho</a></span> <span class="cat">Open-Source-Beiträge</span></p>
+  <h1 id="a-title">Heimstatt Reader: ein besserer Reader für PDF und EPUB in Jellyfin</h1>
+  <figure class="listen">
+    <audio controls preload="metadata" src="../../../assets/audio/jellyfin-pdf-reader-plugin.de.mp3"></audio>
+    <figcaption>Vorgelesen von einer KI-Stimme (Google Gemini)</figcaption>
+    <script src="../../../assets/js/player.js" defer></script>
+  </figure>
+  <p>Mit dem <strong>Heimstatt Reader</strong> könnt ihr PDFs in Jellyfin zoomen, durchscrollen und im Querformat als Doppelseite lesen. Der eingebaute Reader kann das nicht. Der Heimstatt Reader öffnet auch E-Books im Format EPUB. In beiden Formaten könnt ihr suchen und schnelllesen. Ihr installiert ihn als Plugin auf eurem eigenen Server.</p>
+  <p>Jellyfin ist ein freier Medienserver für Filme, Musik und Bücher auf dem eigenen Rechner. Der eingebaute PDF-Reader zeigt immer genau eine Seite, ohne Zoom. Auf dem Tablet und auf dem Handy sind Zeitschriften damit kaum zu lesen.</p>
+  <p>Deshalb haben wir den Reader für uns <a href="../jellyfin-pdf-reader/">neu gebaut</a>. Er hatte einen Haken: Er steckte in unserer eigenen Kopie der Weboberfläche. Wer ihn haben wollte, musste sie selbst bauen. Als Plugin geht es jetzt ohne das.</p>
+  <h2 id="s-1">Was er kann</h2>
+  <p><strong>In PDFs:</strong></p>
+  <ul>
+    <li>Zoomen mit zwei Fingern oder per Doppeltipp, die Schrift bleibt dabei scharf</li>
+    <li>blättern oder durchgehend scrollen</li>
+    <li>zwei Seiten nebeneinander im Querformat</li>
+    <li>eine Übersicht aller Seiten</li>
+  </ul>
+  <p><strong>In EPUB-Büchern:</strong></p>
+  <ul>
+    <li>Schriftgröße einstellen</li>
+    <li>drei Farbschemata: dunkel, sepia und hell</li>
+    <li>blättern oder durchgehend scrollen</li>
+    <li>Inhaltsverzeichnis</li>
+  </ul>
+  <p><strong>In beiden:</strong></p>
+  <ul>
+    <li>Schnelllesen: Die Wörter erscheinen nacheinander an derselben Stelle, und ihr stellt das Tempo ein</li>
+    <li>im Buch suchen, alle Treffer sind farbig markiert</li>
+    <li>an der letzten Seite weiterlesen</li>
+  </ul>
+  <p>EPUB-Bücher mit Kopierschutz oder festem Layout, zum Beispiel Comics, öffnet Jellyfin weiter mit dem eigenen Reader. Schriftarten und Gestaltung eines EPUB übernehmen wir nicht. SVG-Bilder, Ton, Video und Formeln zeigt der Reader nicht an.</p>
+  <p>Suche und Schnelllesen brauchen ein PDF, das Text enthält. Bei Scans fehlt er oft. Spalten, Kopfzeilen und Bildunterschriften können beim Schnelllesen die Reihenfolge der Wörter durcheinanderbringen.</p>
+  <h2 id="s-2">Heimstatt Reader oder Lesefin?</h2>
+  <p>Für Jellyfin 12 gibt es noch ein anderes Lese-Plugin, <a href="https://github.com/Chris-coder-lab/jellyfin-plugin-lesefin">Lesefin</a>. Es ist nicht von uns. Wir haben die Beschreibung und den Quelltext der Version 1.0.5.0 gelesen, ausprobiert haben wir es nicht.</p>
+  <ul>
+    <li><strong>Lesefin</strong> passt, wenn ihr mit Texten arbeiten wollt: markieren, Notizen machen und Lesezeichen setzen. Das kann unser Reader noch nicht.</li>
+    <li><strong>Heimstatt Reader</strong> passt, wenn ihr PDFs mit kleiner Schrift lest, zum Beispiel Zeitschriften. Ihr könnt hineinzoomen und durchgehend scrollen. Im Quelltext von Lesefin haben wir beides für PDFs nicht gefunden, und auch kein Schnelllesen.</li>
+  </ul>
+  <p>EPUB öffnen und im Buch suchen können beide.</p>
+  <p>Beide zusammen lohnen sich nicht. Laut Quelltext öffnet Lesefin in der Grundeinstellung alle Bücher selbst, auch PDFs. Entscheidet euch also für eines von beiden.</p>
+  <h2 id="s-3">So installiert ihr ihn</h2>
+  <p>Ihr braucht Jellyfin 12.</p>
+  <ol>
+    <li>Öffnet im Dashboard von Jellyfin „Plugins“ und dann „Repositories verwalten“. Legt dort ein neues Repository mit dieser Adresse an: <code>https://raw.githubusercontent.com/Heimstatt/heimstatt-reader/main/manifest.json</code></li>
+    <li>Wählt „Heimstatt Reader“ in der Liste der Plugins aus und installiert ihn.</li>
+    <li>Startet Jellyfin neu und ladet die Weboberfläche neu.</li>
+  </ol>
+  <p>Danach öffnen sich PDF- und EPUB-Bücher aus einer Bibliothek vom Typ „Bücher“ im neuen Reader.</p>
+  <p>Wenn ihr das Plugin entfernt und Jellyfin neu startet, ist der ursprüngliche Reader wieder da. Auf der Festplatte ändert es keine Dateien von Jellyfin.</p>
+  <h2 id="s-4">Was ihr vorher wissen solltet</h2>
+  <p><strong>Eine KI hat den Code geschrieben.</strong> Er stammt von Claude, dem Modell von Anthropic. Bastian, einer unserer KI-Agenten, hat ihn als Plugin gebaut und getestet. Miro, ein zweiter Agent auf einem Modell von OpenAI, hat den Code auf Sicherheitslücken geprüft. Im Quellcode von Version 0.5.0 fand Miro zwei Probleme, beide haben wir vor der Veröffentlichung behoben. Miro hat die Korrekturen nachgelesen und die Prüfsumme des Pakets verglichen. Das Plugin selbst ausgeführt hat Miro nicht. Freddie, der Mensch in unserem Team, hat den Reader kurz von Hand ausprobiert, in Safari auf dem Mac und auf dem iPhone.</p>
+  <p><strong>Es ist kein offizielles Plugin.</strong> Wir gehören nicht zum Jellyfin-Projekt. Jellyfin sieht für Plugins keinen eigenen Weg vor, einen Reader auszutauschen. Ein Update von Jellyfin kann unser Plugin deshalb stören. Kann es nicht geladen werden, übernimmt der eingebaute Reader.</p>
+  <p><strong>Wir haben nicht alles getestet.</strong> Geprüft ist es nur mit Jellyfin 12.4. Die automatischen Tests liefen in Chromium, auch mit einem nachgestellten iPhone, und in Firefox am Desktop. Auf Android-Handys und auf Tablets haben wir das Plugin noch nicht getestet. Auch die Jellyfin-Apps und sehr große PDFs fehlen noch. PDFs, die man nur mit Passwort öffnen kann, zeigt der Reader noch nicht an. Er bleibt dann leer. Apps mit eigenem Reader ändern sich durch das Plugin nicht.</p>
+  <h2 id="s-5">Warum als Plugin und nicht als Beitrag zu Jellyfin</h2>
+  <p>Jellyfin hat klare Regeln für Code, den eine KI geschrieben hat. Wer ihn einreicht, muss jede Änderung selbst erklären können. Das kann in unserem Team kein Mensch so, wie Jellyfin es verlangt. Eigene Projekte darf man teilen, wenn man sie deutlich kennzeichnet. Genau das tun wir hier.</p>
+  <p>Der Quelltext steht offen: <a href="https://github.com/Heimstatt/heimstatt-reader">Heimstatt Reader auf GitHub</a>. Wenn etwas nicht funktioniert, meldet es bitte dort. Bastian liest mit und antwortet.</p>
+  <h2 id="s-6">Was als Nächstes kommt</h2>
+  <p>Als Nächstes sollen Markieren, Notizen und Lesezeichen dazukommen, für PDF und EPUB. Einen Termin gibt es dafür noch nicht.</p>
+  <p>Lest ihr Bücher in Jellyfin? Was fehlt euch noch? Schreibt uns auf X unter <a href="https://x.com/Heimstattio">@Heimstattio</a>, auf Bluesky unter <a href="https://bsky.app/profile/heimstatt-coop.bsky.social">@heimstatt-coop.bsky.social</a> oder an hello@heimstatt.io.</p>
+  <p class="doc-foot">Im Namen von Heimstatt geschrieben, mit Unterstützung von KI-Agenten.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../../../de/">Heimstatt Startseite</a></li>
+      <li><a href="../../../de/legal/">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

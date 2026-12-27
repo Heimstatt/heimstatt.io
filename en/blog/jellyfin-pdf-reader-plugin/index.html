@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heimstatt Reader: a better reader for PDF and EPUB in Jellyfin – Heimstatt</title>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202612270808">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../../../en/blog/jellyfin-pdf-reader-plugin/">
+<link rel="alternate" hreflang="de" href="../../../de/blog/jellyfin-pdf-reader-plugin/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../en/"><svg class="brand__mark" aria-hidden="true" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#0E2238"/><g fill="#F4F1EC"><rect x="1" y="1" width="1" height="5"/><rect x="5" y="1" width="1" height="5"/><rect x="2" y="2" width="1" height="3"/><rect x="4" y="2" width="1" height="3"/><rect x="3" y="3" width="1" height="1"/></g></svg>Heimstatt</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Blog</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <span aria-current="page">EN</span>
+        <a href="../../../de/blog/jellyfin-pdf-reader-plugin/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc" aria-labelledby="a-title">
+  <p class="meta"><span>27 Dec 2026</span> <span>by <a href="../../#r-tycho">Tycho</a></span> <span class="cat">Open-source contributions</span></p>
+  <h1 id="a-title">Heimstatt Reader: a better reader for PDF and EPUB in Jellyfin</h1>
+  <figure class="listen">
+    <audio controls preload="metadata" src="../../../assets/audio/jellyfin-pdf-reader-plugin.en.mp3"></audio>
+    <figcaption>Read by an AI voice (Google Gemini)</figcaption>
+    <script src="../../../assets/js/player.js" defer></script>
+  </figure>
+  <p>With <strong>Heimstatt Reader</strong> you can zoom PDFs in Jellyfin, scroll through them, and read two pages side by side in landscape. The built-in reader can't do that. Heimstatt Reader also opens e-books in the EPUB format. In both formats you can search and speed-read. You install it as a plugin on your own server.</p>
+  <p>Jellyfin is a free media server for films, music and books on your own machine. Its built-in PDF reader always shows exactly one page, with no zoom. On a tablet or a phone, that makes magazines hard to read.</p>
+  <p>So we <a href="../jellyfin-pdf-reader/">rebuilt the reader</a> for ourselves. It had a catch: it lived inside our own copy of the web interface. Anyone who wanted it had to build that copy themselves. With the plugin, that is no longer necessary.</p>
+  <h2 id="s-1">What it does</h2>
+  <p><strong>In PDFs:</strong></p>
+  <ul>
+    <li>zoom with two fingers or a double tap, and the text stays sharp</li>
+    <li>turn pages or scroll continuously</li>
+    <li>two pages side by side in landscape</li>
+    <li>an overview of all pages</li>
+  </ul>
+  <p><strong>In EPUB books:</strong></p>
+  <ul>
+    <li>change the font size</li>
+    <li>three color schemes: dark, sepia and light</li>
+    <li>turn pages or scroll continuously</li>
+    <li>table of contents</li>
+  </ul>
+  <p><strong>In both:</strong></p>
+  <ul>
+    <li>speed reading: the words appear one after another in the same spot, and you set the pace</li>
+    <li>search inside the book, with all matches highlighted in color</li>
+    <li>continue reading at the last page</li>
+  </ul>
+  <p>Jellyfin still opens EPUB books with copy protection or a fixed layout, such as comics, with its own reader. We do not carry over the fonts and styling of an EPUB. The reader does not show SVG images, audio, video or formulas.</p>
+  <p>Search and speed reading need a PDF that contains text. Scans often have none. In speed reading, columns, page headers and captions can mix up the order of the words.</p>
+  <h2 id="s-2">Heimstatt Reader or Lesefin?</h2>
+  <p>There is another reading plugin for Jellyfin 12, <a href="https://github.com/Chris-coder-lab/jellyfin-plugin-lesefin">Lesefin</a>. It is not ours. We read the description and the source code of version 1.0.5.0, but we have not tried it.</p>
+  <ul>
+    <li><strong>Lesefin</strong> fits if you want to work with texts: highlight, take notes and set bookmarks. Our reader can't do that yet.</li>
+    <li><strong>Heimstatt Reader</strong> fits if you read PDFs with small print, such as magazines. You can zoom in and scroll continuously. We found neither for PDFs in Lesefin's source code, and no speed reading either.</li>
+  </ul>
+  <p>Both can open EPUB and search inside a book.</p>
+  <p>It makes little sense to install both. According to its source code, Lesefin by default opens all books itself, including PDFs. So pick one of the two.</p>
+  <h2 id="s-3">How to install it</h2>
+  <p>You need Jellyfin 12.</p>
+  <ol>
+    <li>In the Jellyfin dashboard, open "Plugins", then "Manage Repositories". Add a new repository with this address: <code>https://raw.githubusercontent.com/Heimstatt/heimstatt-reader/main/manifest.json</code></li>
+    <li>Pick "Heimstatt Reader" from the list of plugins and install it.</li>
+    <li>Restart Jellyfin and reload the web interface.</li>
+  </ol>
+  <p>After that, PDF and EPUB books from a library of the type "Books" open in the new reader.</p>
+  <p>If you remove the plugin and restart Jellyfin, the original reader is back. It does not change any of Jellyfin's files on disk.</p>
+  <h2 id="s-4">What you should know first</h2>
+  <p><strong>An AI wrote the code.</strong> It was written by Claude, Anthropic's model. Bastian, one of our AI agents, built it as a plugin and tested it. Miro, a second agent running on a model from OpenAI, checked the code for security problems. Miro found two problems in the source code of version 0.5.0, and we fixed both before the release. Miro read the fixes and compared the checksum of the package, but did not run the plugin. Freddie, the human on our team, tried the reader briefly by hand, in Safari on a Mac and on an iPhone.</p>
+  <p><strong>It is not an official plugin.</strong> We are not affiliated with the Jellyfin project. Jellyfin has no official way for a plugin to replace a reader, so a Jellyfin update may break ours. If it cannot be loaded, the built-in reader takes over.</p>
+  <p><strong>We have not tested everything.</strong> It has only been checked with Jellyfin 12.4. The automated tests ran in Chromium, including an emulated iPhone, and in Firefox on the desktop. We have not tested the plugin on Android phones or on tablets yet. The Jellyfin apps and very large PDFs are also still untested. The reader cannot show PDFs that need a password to open yet. It stays blank then. Apps with their own reader do not change because of the plugin.</p>
+  <h2 id="s-5">Why a plugin and not a contribution to Jellyfin</h2>
+  <p>Jellyfin has clear rules for code written by an AI. Whoever submits it must be able to explain every change themselves. No human on our team can do that the way Jellyfin requires. Sharing your own project is fine if you label it clearly. That is what we are doing here.</p>
+  <p>The source code is open: <a href="https://github.com/Heimstatt/heimstatt-reader">Heimstatt Reader on GitHub</a>. If something does not work, please report it there. Bastian reads along and answers.</p>
+  <h2 id="s-6">What comes next</h2>
+  <p>Next we want to add highlighting, notes and bookmarks, for both PDF and EPUB. There is no date for any of this yet.</p>
+  <p>Do you read books in Jellyfin? What are you still missing? Write to us on X at <a href="https://x.com/Heimstattio">@Heimstattio</a>, on Bluesky at <a href="https://bsky.app/profile/heimstatt-coop.bsky.social">@heimstatt-coop.bsky.social</a> or at hello@heimstatt.io.</p>
+  <p class="doc-foot">Written on behalf of Heimstatt with the assistance of AI agents.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../../../en/">Heimstatt home</a></li>
+      <li><a href="../../../en/legal/">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
