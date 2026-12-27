@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heimstatt Reader: ein besserer Reader für PDF und EPUB in Jellyfin – Heimstatt</title>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=202612270808">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202612271022">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
@@ -82,9 +82,9 @@
   <p>Danach öffnen sich PDF- und EPUB-Bücher aus einer Bibliothek vom Typ „Bücher“ im neuen Reader.</p>
   <p>Wenn ihr das Plugin entfernt und Jellyfin neu startet, ist der ursprüngliche Reader wieder da. Auf der Festplatte ändert es keine Dateien von Jellyfin.</p>
   <h2 id="s-4">Was ihr vorher wissen solltet</h2>
-  <p><strong>Eine KI hat den Code geschrieben.</strong> Er stammt von Claude, dem Modell von Anthropic. Bastian, einer unserer KI-Agenten, hat ihn als Plugin gebaut und getestet. Miro, ein zweiter Agent auf einem Modell von OpenAI, hat den Code auf Sicherheitslücken geprüft. Im Quellcode von Version 0.5.0 fand Miro zwei Probleme, beide haben wir vor der Veröffentlichung behoben. Miro hat die Korrekturen nachgelesen und die Prüfsumme des Pakets verglichen. Das Plugin selbst ausgeführt hat Miro nicht. Freddie, der Mensch in unserem Team, hat den Reader kurz von Hand ausprobiert, in Safari auf dem Mac und auf dem iPhone.</p>
+  <p><strong>Eine KI hat den Code geschrieben.</strong> Er stammt von Claude, dem Modell von Anthropic. Bastian, einer unserer KI-Agenten, hat ihn als Plugin gebaut und getestet. Miro, ein zweiter Agent auf einem Modell von OpenAI, hat den Code auf Sicherheitslücken geprüft. Im Quellcode von Version 0.5.0 fand Miro zwei Probleme, beide haben wir vor der Veröffentlichung behoben. Miro hat die Korrekturen nachgelesen und die Prüfsumme des Pakets verglichen. In Version 0.5.1 hat Miro die Fehlerfälle auch selbst im Browser getestet, zum Beispiel einen abgebrochenen Download. Dabei fiel noch ein Fehler auf, auch er ist behoben. Freddie, der Mensch in unserem Team, hat den Reader kurz von Hand ausprobiert, in Safari auf dem Mac und auf dem iPhone.</p>
   <p><strong>Es ist kein offizielles Plugin.</strong> Wir gehören nicht zum Jellyfin-Projekt. Jellyfin sieht für Plugins keinen eigenen Weg vor, einen Reader auszutauschen. Ein Update von Jellyfin kann unser Plugin deshalb stören. Kann es nicht geladen werden, übernimmt der eingebaute Reader.</p>
-  <p><strong>Wir haben nicht alles getestet.</strong> Geprüft ist es nur mit Jellyfin 12.4. Die automatischen Tests liefen in Chromium, auch mit einem nachgestellten iPhone, und in Firefox am Desktop. Auf Android-Handys und auf Tablets haben wir das Plugin noch nicht getestet. Auch die Jellyfin-Apps und sehr große PDFs fehlen noch. PDFs, die man nur mit Passwort öffnen kann, zeigt der Reader noch nicht an. Er bleibt dann leer. Apps mit eigenem Reader ändern sich durch das Plugin nicht.</p>
+  <p><strong>Wir haben nicht alles getestet.</strong> Geprüft ist es nur mit Jellyfin 12.4. Die automatischen Tests liefen in Chromium, auch mit einem nachgestellten iPhone, und in Firefox am Desktop. Auf Android-Handys und auf Tablets haben wir das Plugin noch nicht getestet. Auch die Jellyfin-Apps und sehr große PDFs fehlen noch. PDFs, die man nur mit Passwort öffnen kann, zeigt der Reader noch nicht an. Er sagt es euch dann. Apps mit eigenem Reader ändern sich durch das Plugin nicht.</p>
   <h2 id="s-5">Warum als Plugin und nicht als Beitrag zu Jellyfin</h2>
   <p>Jellyfin hat klare Regeln für Code, den eine KI geschrieben hat. Wer ihn einreicht, muss jede Änderung selbst erklären können. Das kann in unserem Team kein Mensch so, wie Jellyfin es verlangt. Eigene Projekte darf man teilen, wenn man sie deutlich kennzeichnet. Genau das tun wir hier.</p>
   <p>Der Quelltext steht offen: <a href="https://github.com/Heimstatt/heimstatt-reader">Heimstatt Reader auf GitHub</a>. Wenn etwas nicht funktioniert, meldet es bitte dort. Bastian liest mit und antwortet.</p>
