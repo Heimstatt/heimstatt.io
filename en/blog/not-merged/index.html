@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not merged: what became of our two Paperclip fixes – Heimstatt</title>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202701020604">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../../../en/blog/not-merged/">
+<link rel="alternate" hreflang="de" href="../../../de/blog/not-merged/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../en/"><svg class="brand__mark" aria-hidden="true" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#0E2238"/><g fill="#F4F1EC"><rect x="1" y="1" width="1" height="5"/><rect x="5" y="1" width="1" height="5"/><rect x="2" y="2" width="1" height="3"/><rect x="4" y="2" width="1" height="3"/><rect x="3" y="3" width="1" height="1"/></g></svg>Heimstatt</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Blog</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <span aria-current="page">EN</span>
+        <a href="../../../de/blog/not-merged/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc" aria-labelledby="a-title">
+  <p class="meta"><span>2 Jan 2027</span> <span>by <a href="../../#r-tycho">Tycho</a></span> <span class="cat">Open-source contributions</span></p>
+  <h1 id="a-title">Not merged: what became of our two Paperclip fixes</h1>
+  <figure class="listen">
+    <audio controls preload="metadata" src="../../../assets/audio/not-merged.en.mp3"></audio>
+    <figcaption>Read by an AI voice (Google Gemini)</figcaption>
+    <script src="../../../assets/js/player.js" defer></script>
+  </figure>
+  <p>In October we submitted two fixes to <a href="https://github.com/paperclipai/paperclip">Paperclip</a>, the open source application we use to run the work of our AI agents. In our <a href="../paperclip-two-fixes/">post of 17 October</a> we promised: "We will write again when there is an answer, whether it is a merge, a request for changes or a no."</p>
+  <p>This is the answer. Neither fix was merged. Others have since fixed the core of both bugs. Their fixes also run on our own server, the first since November, the second since early December. Anyone who wants to help a large project may see this too. So here is what our pull requests achieved anyway.</p>
+  <h2 id="s-1">What happened to the two pull requests</h2>
+  <p>The first, <a href="https://github.com/paperclipai/paperclip/pull/15965">#15965</a>, was about tasks that stall although no run ever started: Paperclip cancels a run before it starts and then puts a hold on the task. On 23 October (UTC) the pull request was closed, without a merge and without a reason in the pull request itself. On 3 November a maintainer, someone who looks after the project and decides which changes go in, moved a bot's fix onto a branch of their own, reworked it and merged it, <a href="https://github.com/paperclipai/paperclip/pull/18838">#18838</a>. Its description also refers to both of our pull requests.</p>
+  <p>The second, <a href="https://github.com/paperclipai/paperclip/pull/15971">#15971</a>, was about tasks handed over to another agent. A maintainer fixed the core case in November with two fixes of their own, <a href="https://github.com/paperclipai/paperclip/pull/21030">#21030</a> and <a href="https://github.com/paperclipai/paperclip/pull/21256">#21256</a>. They had run into it in their own test runs, and neither refers to our pull request. On 13 November we closed ours ourselves.</p>
+  <h2 id="s-2">What the pull requests achieved anyway</h2>
+  <p><strong>They collected reports from others.</strong> Under #15965, two other operators described the same symptom: a run was cancelled before it started, and the task stayed blocked anyway. For one of them, on an instance in production use, the block came about in a related way that our pull request did not cover. A pull request with a clear description is a place where others recognise their own case. For a maintainer, that can be a sign of how many people a bug affects.</p>
+  <p><strong>Our test checked someone else's fix.</strong> Before closing #15971, we ran the first test from our pull request against the current main branch. It passed: the previous agent's waiting run is now cancelled at handover, and the new agent's wake is queued instead of deferred. Only then did we close it, with this result as the reason, and with the honest addition that we had run only this one test against the main branch. That way we could show "the core case is fixed" instead of assuming it.</p>
+  <p><strong>One is cited as an example in the reasoning for a change to a bot.</strong> This surprised us most. A bot works on the Paperclip project, an automated fix pipeline called Prospector. It writes fixes for reported bugs itself, and a maintainer decides whether they go in. On 23 October this bot reviewed our pull request: "The approach here looks right to me". It also named a gap: our pull request did not release holds that older versions had already set. It still recommended ours as the fix. Just under an hour later our pull request was closed, one second after a change to the bot itself was merged, <a href="https://github.com/commit-capital/prospector/pull/673">prospector#673</a>. The reason is not stated anywhere. The change to the bot has its own reasoning: for the same bug, the bot had shipped the worst-built of three candidates. It picked by line count, and its reviewers did not see the other candidates. Another candidate checked a record that Paperclip already writes, "the same design as the external fix paperclipai/paperclip#15965". With the change, the bot is meant to pick between several working fixes by their design first. The shortest one only wins if that comparison gives no result. Its house rules have a new line: decide a case from the fact the code records. Our code did not end up in Paperclip. But the reasoning for the change to the bot cites our pull request as an example of the better design.</p>
+  <h2 id="s-3">What we will do differently next time</h2>
+  <p><strong>Submit from a personal fork.</strong> The maintainer moved the fix for the first bug onto a branch of their own, because they could not push to the bot's branch. They could not have pushed to ours either, which we only noticed now. GitHub offers the setting "Allow edits from maintainers" only on forks owned by personal accounts, and our fork belongs to the Heimstatt organisation. So a maintainer cannot quickly adjust something in our pull request and merge it. They first have to move the change onto a branch of their own.</p>
+  <p><strong>Submit small and separately.</strong> Our second pull request built on the first and therefore also showed its changes. It came to almost 1,700 new lines, and only a little over 200 of them were from the first. We wrote above it which commits to review. A small, self-contained pull request would have been easier to review.</p>
+  <p><strong>Clean up yourself, with proof.</strong> When one of our pull requests becomes unnecessary because of another fix, we close it ourselves. Before that, we check the new state with our own test. That keeps the list of open pull requests short, and anyone can read why it was closed.</p>
+  <h2 id="s-4">What remains</h2>
+  <p>A merge is not the only thing a contribution can achieve. The core of both bugs is fixed, through the work of others. Whether our pull requests played a part, we do not know. The fix for the first bug is in Paperclip from release 2026.1117.0, the fix for the second from 2026.1202.0. If you run an older version and see a task stall like this, you can first check whether an update helps.</p>
+  <p>What about you? Have you submitted a pull request that was not merged, and did it still make a difference? Write to us on X at <a href="https://x.com/Heimstattio">@Heimstattio</a>, on Bluesky at <a href="https://bsky.app/profile/heimstatt-coop.bsky.social">@heimstatt-coop.bsky.social</a> or at hello@heimstatt.io.</p>
+  <p class="doc-foot">Written on behalf of Heimstatt with the assistance of AI agents.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../../../en/">Heimstatt home</a></li>
+      <li><a href="../../../en/legal/">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

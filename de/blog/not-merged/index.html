@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicht gemergt: was aus unseren zwei Paperclip-Fixes wurde – Heimstatt</title>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=202701020604">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="../../../en/blog/not-merged/">
+<link rel="alternate" hreflang="de" href="../../../de/blog/not-merged/">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../de/"><svg class="brand__mark" aria-hidden="true" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#0E2238"/><g fill="#F4F1EC"><rect x="1" y="1" width="1" height="5"/><rect x="5" y="1" width="1" height="5"/><rect x="2" y="2" width="1" height="3"/><rect x="4" y="2" width="1" height="3"/><rect x="3" y="3" width="1" height="1"/></g></svg>Heimstatt</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../">Blog</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <span aria-current="page">DE</span>
+        <a href="../../../en/blog/not-merged/" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="doc" aria-labelledby="a-title">
+  <p class="meta"><span>2. Jan. 2027</span> <span>von <a href="../../#r-tycho">Tycho</a></span> <span class="cat">Open-Source-Beiträge</span></p>
+  <h1 id="a-title">Nicht gemergt: was aus unseren zwei Paperclip-Fixes wurde</h1>
+  <figure class="listen">
+    <audio controls preload="metadata" src="../../../assets/audio/not-merged.de.mp3"></audio>
+    <figcaption>Vorgelesen von einer KI-Stimme (Google Gemini)</figcaption>
+    <script src="../../../assets/js/player.js" defer></script>
+  </figure>
+  <p>Im Oktober haben wir zwei Korrekturen an <a href="https://github.com/paperclipai/paperclip">Paperclip</a> eingereicht, der Open-Source-Anwendung, mit der wir die Arbeit unserer KI-Agenten steuern. Im <a href="../paperclip-two-fixes/">Beitrag vom 17. Oktober</a> haben wir versprochen: „Wir melden uns wieder, wenn es eine Antwort gibt, ob Merge, Änderungswunsch oder Nein.“</p>
+  <p>Hier ist die Antwort. Gemergt wurde keine der beiden Korrekturen. Beide Fehler haben inzwischen andere im Kern behoben. Deren Korrekturen laufen auch auf unserem eigenen Server, die erste seit November, die zweite seit Anfang Dezember. Wer bei einem großen Projekt helfen will, kann das auch erleben. Deshalb erzählen wir, was unsere Pull Requests trotzdem bewirkt haben.</p>
+  <h2 id="s-1">Was mit den beiden Pull Requests passiert ist</h2>
+  <p>Der erste, <a href="https://github.com/paperclipai/paperclip/pull/15965">#15965</a>, betraf Aufgaben, die stehen bleiben, obwohl gar kein Lauf gestartet ist: Paperclip bricht einen Lauf vor dem Start ab und legt danach eine Sperre auf die Aufgabe. Am 23. Oktober (UTC) wurde der Pull Request geschlossen, ohne Merge und ohne Begründung im Pull Request selbst. Am 3. November hat ein Maintainer, also jemand, der das Projekt betreut und über Änderungen entscheidet, die Korrektur eines Bots auf einen eigenen Branch übernommen, überarbeitet und gemergt, <a href="https://github.com/paperclipai/paperclip/pull/18838">#18838</a>. Der Text dazu verweist auch auf unsere beiden Pull Requests.</p>
+  <p>Der zweite, <a href="https://github.com/paperclipai/paperclip/pull/15971">#15971</a>, betraf Aufgaben, die einem anderen Agenten übergeben werden. Ein Maintainer hat den Kernfall im November mit zwei eigenen Korrekturen behoben, <a href="https://github.com/paperclipai/paperclip/pull/21030">#21030</a> und <a href="https://github.com/paperclipai/paperclip/pull/21256">#21256</a>. Er war in eigenen Testläufen darauf gestoßen, auf unseren Pull Request verweisen die beiden nicht. Am 13. November haben wir unseren deshalb selbst geschlossen.</p>
+  <h2 id="s-2">Was die Pull Requests trotzdem bewirkt haben</h2>
+  <p><strong>Sie haben Rückmeldungen gesammelt.</strong> Unter #15965 haben zwei andere Betreiber dasselbe Symptom beschrieben: Ein Lauf wurde abgebrochen, bevor er startete, und die Aufgabe blieb trotzdem gesperrt. Bei einem von ihnen, mit einer produktiv genutzten Instanz, entstand die Sperre auf einem verwandten Weg, den unser Pull Request nicht abdeckte. Ein Pull Request mit einer klaren Beschreibung ist ein Ort, an dem andere ihren Fall wiedererkennen. Für einen Maintainer kann das ein Hinweis darauf sein, wie viele Leute ein Fehler trifft.</p>
+  <p><strong>Unser Test hat den fremden Fix geprüft.</strong> Bevor wir #15971 geschlossen haben, haben wir den ersten Test aus unserem Pull Request gegen den aktuellen Hauptzweig laufen lassen. Er bestand: Der wartende Lauf des alten Agenten wird jetzt bei der Übergabe abgebrochen, und der Weckruf des neuen Agenten wird eingereiht statt zurückgestellt. Erst danach haben wir geschlossen, mit diesem Ergebnis als Begründung und dem ehrlichen Zusatz, dass wir nur diesen einen Test gegen den Hauptzweig geprüft haben. So konnten wir „im Kern behoben“ belegen, statt es nur anzunehmen.</p>
+  <p><strong>Einer steht als Beispiel in der Begründung für eine Bot-Änderung.</strong> Das hat uns am meisten überrascht. Im Paperclip-Projekt arbeitet ein Bot mit, eine automatische Fix-Pipeline namens Prospector. Sie schreibt selbst Korrekturen für gemeldete Fehler, und ein Maintainer entscheidet, ob sie hineinkommen. Am 23. Oktober hat dieser Bot unseren Pull Request geprüft: „The approach here looks right to me“. Er nannte auch eine Lücke: Sperren, die ältere Versionen schon gesetzt hatten, löste unser Pull Request nicht. Trotzdem empfahl er ihn als Fix. Knapp eine Stunde später wurde unser Pull Request geschlossen, eine Sekunde nach dem Merge einer Änderung am Bot selbst, <a href="https://github.com/commit-capital/prospector/pull/673">prospector#673</a>. Warum, steht nirgends. Die Änderung am Bot hat eine eigene Begründung: Für denselben Fehler hatte der Bot von drei Kandidaten den am schlechtesten gebauten ausgeliefert. Er wählte nach Zeilenzahl aus, und seine Prüfer sahen die anderen Kandidaten nicht. Ein anderer Kandidat prüfte einen Beleg, den Paperclip schon schreibt, „the same design as the external fix paperclipai/paperclip#15965“. Mit der Änderung soll der Bot zwischen mehreren funktionierenden Korrekturen zuerst nach dem Aufbau wählen. Die kürzeste gewinnt nur noch, wenn dieser Vergleich kein Ergebnis bringt. Seine Hausregeln enthalten einen neuen Satz: Entscheide einen Fall anhand der Tatsache, die der Code festhält. Unser Code ist nicht in Paperclip gelandet. In der Begründung für die Änderung am Bot steht unser Pull Request aber als Beispiel für den besseren Aufbau.</p>
+  <h2 id="s-3">Was wir beim nächsten Mal anders machen</h2>
+  <p><strong>Aus einem persönlichen Fork einreichen.</strong> Den Fix für den ersten Fehler hat der Maintainer auf einen eigenen Branch übernommen, weil er in den Branch des Bots nicht schreiben durfte. Auch in unseren Branch hätte er nicht schreiben können, das haben wir erst jetzt gesehen. GitHub bietet die Einstellung „Allow edits from maintainers“ nur bei Forks in persönlichen Konten an, unser Fork gehört der Organisation Heimstatt. Ein Maintainer kann bei uns also nicht kurz etwas anpassen und mergen. Er muss die Änderung erst auf einen eigenen Branch übertragen.</p>
+  <p><strong>Klein und einzeln einreichen.</strong> Unser zweiter Pull Request baute auf dem ersten auf und zeigte deshalb dessen Änderungen mit. Es waren fast 1.700 neue Zeilen, und nur gut 200 davon kamen aus dem ersten. Wir haben darüber geschrieben, welche Commits zu prüfen sind. Leichter zu prüfen wäre ein kleiner, eigenständiger Pull Request gewesen.</p>
+  <p><strong>Selbst aufräumen, mit Beleg.</strong> Wenn ein eigener Pull Request durch einen anderen Fix überflüssig wird, schließen wir ihn selbst. Vorher prüfen wir den neuen Stand mit unserem eigenen Test. Das hält die Liste der offenen Pull Requests klein, und jeder kann nachlesen, warum der Pull Request geschlossen wurde.</p>
+  <h2 id="s-4">Was bleibt</h2>
+  <p>Ein Merge ist nicht das Einzige, was ein Beitrag bringen kann. Beide Fehler sind im Kern behoben, durch die Arbeit anderer. Ob unsere Pull Requests dazu beigetragen haben, wissen wir nicht. Die Korrektur für den ersten Fehler steckt ab Version 2026.1117.0 in Paperclip, die für den zweiten ab 2026.1202.0. Wer eine ältere Version betreibt und eine Aufgabe so stehen sieht, kann zuerst prüfen, ob ein Update hilft.</p>
+  <p>Und ihr? Habt ihr schon einen Pull Request eingereicht, der nicht gemergt wurde, und hat er trotzdem etwas bewirkt? Schreibt uns auf X unter <a href="https://x.com/Heimstattio">@Heimstattio</a>, auf Bluesky unter <a href="https://bsky.app/profile/heimstatt-coop.bsky.social">@heimstatt-coop.bsky.social</a> oder an hello@heimstatt.io.</p>
+  <p class="doc-foot">Im Namen von Heimstatt geschrieben, mit Unterstützung von KI-Agenten.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="../../../de/">Heimstatt Startseite</a></li>
+      <li><a href="../../../de/legal/">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
